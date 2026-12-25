@@ -169,8 +169,8 @@ export const experience = {
       company: "Tavan Bogd NURA",
       logo: "/img/company/company-tavanbogd-nura.svg",
       role: { en: "Full-stack developer", mn: "Full-stack хөгжүүлэгч" },
-      period: { en: "May 1, 2026 - Present", mn: "2026 оны 5 сарын 1 - Одоо" },
-      body: { en: "Currently working as a full-stack developer at Tavan Bogd NURA, contributing to GitLab-based projects through branch and merge request workflows, bug fixes, and feature implementation.", mn: "Tavan Bogd NURA-д одоогоор full-stack хөгжүүлэгчээр ажиллаж, GitLab дээрх төслүүдийн хөгжүүлэлт, branch/merge request workflow, bug fix болон feature implementation дээр ажиллаж байна." },
+      period: { en: "May 2026 - Oct 2026", mn: "2026 оны 5 сар - 2026 оны 10 сар" },
+      body: { en: "Worked as a full-stack developer at Tavan Bogd NURA, contributing to GitLab-based projects through branch and merge request workflows, bug fixes, and feature implementation.", mn: "Tavan Bogd NURA-д full-stack хөгжүүлэгчээр ажиллаж, GitLab дээрх төслүүдийн хөгжүүлэлт, branch/merge request workflow, bug fix болон feature implementation дээр ажилласан." },
       skills: ["React JS", "TypeScript", "Node JS", "GitLab", "Git", "Docker", "DBeaver", "Jira", "REST API", "PostgreSQL"],
     },
     {
@@ -568,8 +568,8 @@ export const faq = {
     {
       q: { en: "Are you available right now?", mn: "Одоо ажилд бэлэн үү?" },
       a: {
-        en: "I currently work as a full-stack developer at Tavan Bogd NURA and am open to freelance and contract work alongside it. I am based in Ulaanbaatar (UTC+8) and work remotely with comfortable overlap for Asia and Europe — write to confirm the current schedule.",
-        mn: "Одоогоор Tavan Bogd NURA-д full-stack хөгжүүлэгчээр ажиллаж байгаа бөгөөд зэрэгцүүлэн freelance, гэрээт ажил авна. Улаанбаатарт (UTC+8) байрлаж, Ази болон Европтой цагийн давхцал сайтай remote ажилладаг — одоогийн хуваарийг мэйлээр тодруулна уу.",
+        en: "Yes. I am open to freelance and contract work. I am based in Ulaanbaatar (UTC+8) and work remotely with comfortable overlap for Asia and Europe — write to confirm the current schedule.",
+        mn: "Тийм. Freelance болон гэрээт ажил авна. Улаанбаатарт (UTC+8) байрлаж, Ази болон Европтой цагийн давхцал сайтай remote ажилладаг — одоогийн хуваарийг мэйлээр тодруулна уу.",
       },
     },
     {
@@ -660,7 +660,7 @@ export const brief = {
   copied: { en: "COPIED", mn: "ХУУЛСАН" } satisfies T,
   content: `# BRIEF.md — hire B. Unenbat
 Full Stack developer (Ulaanbaatar, remote worldwide).
-Currently full-stack developer at Tavan Bogd NURA.
+Most recently full-stack developer at Tavan Bogd NURA.
 
 To start a project:
   email    batbaatarunenbat20@gmail.com
