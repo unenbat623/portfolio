@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { hero, profile } from "@/lib/content";
+import { asset, hero, profile } from "@/lib/content";
 import { useLang } from "@/lib/lang";
 import { ArrowUpRight } from "./ui/Icons";
 
@@ -17,12 +17,13 @@ export default function Hero() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    if (reduce) return;
     const id = window.setInterval(
       () => setIndex((i) => (i + 1) % hero.builds.length),
       3200,
     );
     return () => window.clearInterval(id);
-  }, []);
+  }, [reduce]);
 
   const fade = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 18 },
@@ -39,11 +40,12 @@ export default function Hero() {
 
       {/* Portrait bleeds off the right edge */}
       <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] lg:block">
-        <MatrixPortrait src={profile.photo} />
+        <MatrixPortrait src={asset(profile.photo)} />
       </div>
 
       <div className="container-x relative">
         <div className="max-w-[46rem]">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--color-line-bright)] px-3 py-1.5 text-xs font-medium text-[var(--color-accent-soft)]"><span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" />{t(hero.badge)} · {t(profile.location)}</p>
           <motion.p {...fade(0)} className="text-lg text-[var(--color-fg-muted)] md:text-xl">
             {t(hero.greeting)}{" "}
             <span className="text-[var(--color-accent)]">{t(profile.name)}</span>
@@ -90,7 +92,8 @@ export default function Hero() {
           className="mt-10 flex flex-col items-stretch gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center"
         >
             <a
-              href="#contact"
+              href={asset(t(profile.cv))}
+              download
               className="rounded-full bg-[var(--color-fg)] px-6 py-3.5 text-center text-[15px] font-medium text-black transition-opacity hover:opacity-85"
             >
               {t(hero.ctaPrimary)}
@@ -102,9 +105,7 @@ export default function Hero() {
               {t(hero.ctaSecondary)}
             </a>
             <a
-              href={profile.cv}
-              target="_blank"
-              rel="noreferrer noopener"
+              href="#contact"
               className="group inline-flex items-center justify-center gap-2 rounded-full border border-[rgba(0,255,65,0.32)] px-5 py-3.5 font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--color-accent)] transition-colors hover:bg-[rgba(0,255,65,0.07)]"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />

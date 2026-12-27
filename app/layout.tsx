@@ -23,12 +23,13 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = "https://portfolio-pied-six-dry6wymwrj.vercel.app"; // өөрийн домэйн авбал энд солино
+import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: `${profile.name.en} — ${profile.role.en}`,
-  description: `${profile.role.en} building web products end to end. ${profile.location.en}.`,
+  description: "Full-stack developer based in Ulaanbaatar, Mongolia. Enterprise business systems, Next.js, TypeScript, APIs, PostgreSQL, SaaS and workflow automation.",
+  alternates: { canonical: siteUrl },
   keywords: [
     "fullstack developer",
     "web developer",
@@ -45,6 +46,7 @@ export const metadata: Metadata = {
     title: `${profile.name.en} — ${profile.role.en}`,
     description: `${profile.role.en} building web products end to end.`,
     siteName: profile.name.en,
+    images: [{ url: `${siteUrl}/img/projects/kpi-case.svg`, alt: "Portfolio project overview" }],
   },
   twitter: {
     card: "summary_large_image",
