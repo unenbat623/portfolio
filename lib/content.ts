@@ -137,6 +137,8 @@ export type Project = {
   tags: string[];
   image: string;
   imageAlt: T;
+  evidence?: { image: string; alt: T }[];
+  evidenceCaption?: T;
   category: ProjectCategory;
   href?: string;
   repo?: string;
@@ -203,6 +205,11 @@ export const work = {
       tags: ["Next.js", "React", "TypeScript", "SQLite", "Multi-tenant SaaS"],
       image: screenshot("cafely.jpg"),
       imageAlt: preview("Cafely"),
+      evidence: [
+        { image: screenshot("cafely-browser-menu.png"), alt: tr("Cafely menu screenshot from a browser test", "Cafely цэсний браузерийн тестийн зураг") },
+        { image: screenshot("cafely-browser-order.png"), alt: tr("Cafely mock order-ready screen from a browser test", "Cafely жишээ захиалга бэлэн болсон браузерийн тестийн зураг") },
+      ],
+      evidenceCaption: tr("PR #3 browser test · fixture data · not production", "PR #3 браузерийн тест · жишээ өгөгдөл · production биш"),
       category: "web app",
       repo: publicCode("cafely"),
       featured: true,

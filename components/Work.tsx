@@ -68,16 +68,23 @@ export default function Work() {
         {visible.map((project, i) => (
           <Reveal key={project.name} delay={Math.min(i, 5) * 0.06} className="h-full">
             <article className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-surface)] transition-colors duration-500 hover:border-[var(--color-line-bright)]">
-              <div className="relative aspect-16/10 overflow-hidden border-b border-[var(--color-line)] bg-black">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={asset(project.image)}
-                  alt={t(project.imageAlt)}
-                  loading="lazy"
-                  className="h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
-                />
-                <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(0,0,0,0.55))]" />
-              </div>
+              {project.evidence ? (
+                <div className="border-b border-[var(--color-line)] bg-black/70">
+                  <div className="flex aspect-16/10 items-center justify-center gap-3 p-3">
+                    {project.evidence.map((example) => (
+                      <a key={example.image} href={asset(example.image)} target="_blank" rel="noreferrer noopener" className="h-full min-w-0 rounded-md border border-[var(--color-line-bright)] bg-black focus-visible:outline-[var(--color-accent)]" aria-label={t(example.alt)}>
+                        <img src={asset(example.image)} alt={t(example.alt)} loading="lazy" className="h-full w-auto max-w-full rounded-md object-contain" />
+                      </a>
+                    ))}
+                  </div>
+                  {project.evidenceCaption && <p className="px-3 py-2 text-center text-[10.5px] leading-snug text-[var(--color-fg-muted)]">{t(project.evidenceCaption)}</p>}
+                </div>
+              ) : (
+                <div className="relative aspect-16/10 overflow-hidden border-b border-[var(--color-line)] bg-black">
+                  <img src={asset(project.image)} alt={t(project.imageAlt)} loading="lazy" className="h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-100" />
+                  <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(0,0,0,0.55))]" />
+                </div>
+              )}
 
               <div className="flex flex-1 flex-col p-6">
                 <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--color-fg-faint)]">
