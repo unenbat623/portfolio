@@ -44,8 +44,10 @@ https://github.com/unenbat623 | https://www.linkedin.com/in/b-unenbat-7a4b7823b/
 
 - **Хэл:** TypeScript, JavaScript, Python, SQL
 - **Frontend:** React, Next.js, Tailwind CSS, HTML, CSS
-- **Backend, өгөгдлийн сан:** Node.js, Express, FastAPI, REST, GraphQL, PostgreSQL, MongoDB, SQLite
-- **Хэрэгсэл, интеграц:** Git, GitHub, GitLab, Docker, CI/CD, AWS, n8n, автомат тест
+- **Backend & API:** Node.js, Express, FastAPI, REST, GraphQL, API интеграц, эрхийн удирдлага (RBAC)
+- **Өгөгдлийн сан:** PostgreSQL, MongoDB, SQLite, Redis, өгөгдлийн сангийн загварчлал
+- **Тест ба байршуулалт:** Vitest, Playwright, Git, GitHub Actions, GitLab CI/CD, Docker, AWS
+- **AI ба автоматжуулалт:** AI ажлын урсгалын автоматжуулалт, Google API, n8n
 
 ## БОЛОВСРОЛ
 

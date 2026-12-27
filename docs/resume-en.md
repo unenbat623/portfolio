@@ -44,8 +44,10 @@ Job seeker and employer platform with a documented product requirements and data
 
 - **Languages:** TypeScript, JavaScript, Python, SQL
 - **Frontend:** React, Next.js, Tailwind CSS, HTML, CSS
-- **Backend & databases:** Node.js, Express, FastAPI, REST, GraphQL, PostgreSQL, MongoDB, SQLite
-- **Delivery & integrations:** Git, GitHub, GitLab, Docker, CI/CD, AWS, n8n, automated testing
+- **Backend & APIs:** Node.js, Express, FastAPI, REST, GraphQL, API integration, role-based access control (RBAC)
+- **Data:** PostgreSQL, MongoDB, SQLite, Redis, database schema design
+- **Testing & delivery:** Vitest, Playwright, Git, GitHub Actions, GitLab CI/CD, Docker, AWS
+- **AI & automation:** AI workflow automation, Google APIs, n8n
 
 ## EDUCATION
 
