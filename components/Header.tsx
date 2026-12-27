@@ -141,6 +141,7 @@ export default function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? t(ui.close) : t(ui.menu)}
               aria-expanded={open}
+              aria-controls={open ? "mobile-menu" : undefined}
               className="flex h-11 w-11 items-center justify-center rounded-md border border-[var(--color-line-strong)] text-[var(--color-fg)] lg:hidden"
             >
               <span className="relative block h-3 w-4">
@@ -169,7 +170,7 @@ export default function Header() {
             transition={{ duration: 0.25 }}
             className="fixed inset-0 z-[999] bg-black/95 backdrop-blur-xl lg:hidden"
           >
-            <nav className="container-x flex h-full flex-col justify-center gap-1 overflow-y-auto py-24">
+            <nav id="mobile-menu" className="container-x flex h-full flex-col justify-center gap-1 overflow-y-auto py-24">
               {nav.map((item, i) => (
                 <motion.a
                   key={item.id}
@@ -180,7 +181,7 @@ export default function Header() {
                   transition={{ delay: 0.05 + i * 0.045, duration: 0.4 }}
                   className="flex items-baseline gap-4 border-b border-[var(--color-line)] py-4 font-display text-3xl font-medium tracking-tight"
                 >
-                  <span className="font-mono text-xs text-[var(--color-accent-deep)]">
+                  <span aria-hidden="true" className="font-mono text-xs text-[var(--color-accent-deep)]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {t(item.label)}
