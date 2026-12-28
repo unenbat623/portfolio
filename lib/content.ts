@@ -199,7 +199,7 @@ export const work = {
       name: "Cafely · Restaurant & café SaaS",
       year: tr("2026", "2026 он"),
       description: tr("Multi-tenant restaurant website and QR menu platform with shop-scoped dashboards, themes, item management and reservations.", "Ресторан, кофешопын олон байгууллагад зориулсан вэб сайт ба QR цэсийн платформ. Дэлгүүр тус бүрийн самбар, загвар, бараа болон захиалгын удирдлагатай."),
-      result: tr("Public core repository; open PR #3 contains ordering-workflow and Cloudflare migration changes with passing CI/browser checks. Hosting migration and production merge not verified.", "Нээлттэй үндсэн кодтой. Нээлттэй PR #3-д захиалгын урсгал болон Cloudflare шилжилтийн өөрчлөлтүүд орсон, CI/браузерийн шалгалтууд тэнцсэн. Production merge болон байршуулалт хараахан баталгаажаагүй."),
+      result: tr("Ordering-workflow PR #3 and Cloudflare release-automation PR #8 are merged into main. PR #3 passed CI and browser tests with fixture data; hosted production operation remains unverified.", "Захиалгын урсгалын PR #3 болон Cloudflare release автоматжуулалтын PR #8 нь main-д нэгтгэгдсэн. PR #3-ын CI, браузерийн тестүүд жишээ өгөгдөлтэй тэнцсэн; production орчны ажиллагааг хараахан баталгаажуулаагүй."),
       status: tr("Active development", "Хөгжүүлэлт үргэлжилж буй"),
       scope: tr("Personal SaaS project", "Хувийн SaaS төсөл"),
       tags: ["Next.js", "React", "TypeScript", "SQLite", "Multi-tenant SaaS"],
