@@ -29,7 +29,7 @@ export default function Education() {
                   {t(item.period)}
                 </span>
                 <span className="rounded-full border border-[rgba(0,255,65,0.28)] px-3 py-1 font-mono text-[10.5px] text-[var(--color-accent)]">
-                  {t(education.gradeLabel)} · {t(item.grade)}
+                  {t(item.grade)}
                 </span>
               </div>
 

@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { footer, footerExtra, nav, profile } from "@/lib/content";
+import { asset, footer, footerExtra, nav, profile } from "@/lib/content";
 import { useLang } from "@/lib/lang";
 import {
   GithubIcon,
@@ -22,7 +21,6 @@ const socials = [
 
 export default function Footer() {
   const { t } = useLang();
-  const [subscribed, setSubscribed] = useState(false);
   const year = new Date().getFullYear();
 
   const half = Math.ceil(nav.length / 2);
@@ -88,15 +86,16 @@ export default function Footer() {
             </h3>
             <ul className="mt-5 flex flex-col gap-2.5">
               {footerExtra.productLinks.map((link) => (
-                <li key={link.label}>
+                <li key={link.label.en}>
                   <a
-                    href={link.href}
-                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    href={asset(t(link.href))}
+                    target={t(link.href).startsWith("http") ? "_blank" : undefined}
+                    download={t(link.href).endsWith(".pdf") || undefined}
                     rel="noreferrer noopener"
                     className="tap inline-flex items-center gap-1 font-mono text-[12.5px] text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-accent)]"
                   >
-                    {link.label}
-                    {link.href.startsWith("http") && (
+                    {t(link.label)}
+                    {t(link.href).startsWith("http") && (
                       <ArrowUpRight className="h-3 w-3" />
                     )}
                   </a>
@@ -125,69 +124,6 @@ export default function Footer() {
               ))}
             </div>
           </div>
-        </div>
-
-        {/* Newsletter */}
-        <div className="mt-16 border-t border-[var(--color-line)] pt-10">
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-fg-dim)]">
-            {t(footerExtra.newsletter.label)}
-          </h3>
-          <p className="mt-4 max-w-[30rem] text-[15px] leading-relaxed text-[var(--color-fg-muted)]">
-            {t(footerExtra.newsletter.body)}
-          </p>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSubscribed(true);
-            }}
-            className="mt-6 flex flex-wrap items-center gap-3"
-          >
-            <input
-              type="email"
-              required
-              placeholder={footerExtra.newsletter.placeholder}
-              className="w-full max-w-[22rem] rounded-full border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-5 py-3 text-[15px] text-[var(--color-fg)] placeholder:text-[var(--color-fg-faint)] focus:border-[var(--color-accent)] focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="tap rounded-full border border-[var(--color-line-strong)] px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--color-fg-dim)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-            >
-              {subscribed
-                ? t(footerExtra.newsletter.done)
-                : t(footerExtra.newsletter.cta)}
-            </button>
-          </form>
-          {/* Wire this form to your provider (Buttondown, ConvertKit, Resend…). */}
-        </div>
-
-        {/* Activity strip */}
-        <div className="mt-14 border-t border-[var(--color-line)] pt-8">
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--color-accent)]">
-              <GithubIcon className="h-3.5 w-3.5" />
-              {t(footerExtra.activity.label)}
-            </span>
-            <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" aria-hidden />
-          </div>
-
-          <dl className="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-line)]">
-            {(
-              [
-                [footerExtra.activity.total, footerExtra.activity.counts.total],
-                [footerExtra.activity.month, footerExtra.activity.counts.month],
-                [footerExtra.activity.today, footerExtra.activity.counts.today],
-              ] as const
-            ).map(([label, value], i) => (
-              <div key={i} className="bg-black px-5 py-4">
-                <dt className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--color-fg-faint)]">
-                  {t(label)}
-                </dt>
-                <dd className="mt-1 font-display text-[26px] font-semibold tracking-tight">
-                  {value}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         {/* Credits */}

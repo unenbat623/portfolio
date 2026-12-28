@@ -1,6 +1,6 @@
 "use client";
 
-import { stack } from "@/lib/content";
+import { asset, stack } from "@/lib/content";
 import { useLang } from "@/lib/lang";
 import Reveal from "./ui/Reveal";
 import { Eyebrow, SectionTitle } from "./ui/SectionHeading";
@@ -38,7 +38,7 @@ export default function Stack() {
                       // a broken one just hides itself and leaves the label.
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={item.logo}
+                        src={asset(item.logo)}
                         alt=""
                         loading="lazy"
                         className="h-4 w-4 shrink-0 object-contain"

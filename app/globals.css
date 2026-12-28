@@ -15,7 +15,7 @@
   --color-fg: #f5f1ea;
   --color-fg-muted: rgba(245, 241, 234, 0.72);
   --color-fg-dim: rgba(245, 241, 234, 0.55);
-  --color-fg-faint: rgba(245, 241, 234, 0.35);
+  --color-fg-faint: rgba(245, 241, 234, 0.58);
 
   --color-accent: #00ff41;
   --color-accent-soft: #4ade80;
@@ -96,7 +96,7 @@ body {
 }
 
 @utility section-y {
-  padding-block: clamp(5rem, 11vw, 9rem);
+  padding-block: clamp(3.75rem, 7vw, 6.5rem);
 }
 
 /* Site-wide dotted grid */

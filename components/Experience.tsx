@@ -1,6 +1,6 @@
 "use client";
 
-import { experience } from "@/lib/content";
+import { asset, experience } from "@/lib/content";
 import { useLang } from "@/lib/lang";
 import Reveal from "./ui/Reveal";
 import { Eyebrow, SectionTitle } from "./ui/SectionHeading";
@@ -10,7 +10,7 @@ export default function Experience() {
 
   return (
     <section id="experience" className="section-y container-x scroll-mt-28">
-      <Eyebrow index="03" label={t(experience.eyebrow)} />
+      <Eyebrow index="01" label={t(experience.eyebrow)} />
       <div className="mt-6 max-w-[32rem]">
         <SectionTitle>{t(experience.title)}</SectionTitle>
       </div>
@@ -28,8 +28,8 @@ export default function Experience() {
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={item.logo}
-                    alt={item.company}
+                    src={asset(item.logo)}
+                    alt=""
                     loading="lazy"
                     className="max-h-full max-w-full object-contain"
                     onError={(e) => {

@@ -11,7 +11,7 @@ export default function Brief() {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(brief.content);
+      await navigator.clipboard.writeText(t(brief.content));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -55,7 +55,7 @@ export default function Brief() {
               </button>
             </div>
             <pre className="overflow-x-auto px-5 py-5 font-mono text-[12.5px] leading-[1.75] text-[var(--color-accent-soft)]">
-              {brief.content}
+              {t(brief.content)}
             </pre>
           </div>
         </Reveal>

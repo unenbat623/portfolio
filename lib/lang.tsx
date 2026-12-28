@@ -25,7 +25,8 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
+    let stored: string | null = null;
+    try { stored = window.localStorage.getItem(STORAGE_KEY); } catch { /* storage unavailable */ }
     if (stored === "en" || stored === "mn") {
       setLangState(stored);
       return;
@@ -39,7 +40,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
+    try { window.localStorage.setItem(STORAGE_KEY, next); } catch { /* language still works */ }
   }, []);
 
   const t = useCallback((text: T) => text[lang], [lang]);

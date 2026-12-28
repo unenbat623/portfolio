@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLang } from "@/lib/lang";
-import { nav, profile, ui } from "@/lib/content";
+import { asset, hero, nav, profile, ui } from "@/lib/content";
 import {
   GithubIcon,
   LinkedinIcon,
@@ -53,9 +53,16 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 1024) setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
     };
   }, [open]);
 
@@ -68,7 +75,7 @@ export default function Header() {
             : "border-b border-transparent"
         }`}
       >
-        <div className="container-x flex h-[68px] items-center justify-between gap-6">
+        <div className="container-x flex h-[68px] items-center justify-between gap-2 md:gap-5">
           <a
             href="#top"
             className="tap shrink-0 font-display text-[17px] font-semibold tracking-tight whitespace-nowrap text-[var(--color-fg)] sm:text-[19px]"
@@ -76,7 +83,7 @@ export default function Header() {
             {profile.brand}
           </a>
 
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-5 xl:gap-7 lg:flex">
             {nav.map((item) => (
               <a
                 key={item.id}
@@ -92,7 +99,7 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1.5 sm:gap-4">
             <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em]">
               {(["en", "mn"] as const).map((code, i) => (
                 <span key={code} className="flex items-center gap-1.5">
@@ -113,7 +120,8 @@ export default function Header() {
               ))}
             </div>
 
-            <div className="hidden items-center gap-3.5 sm:flex">
+            <a href={asset(t(profile.cv))} download className="tap hidden shrink-0 items-center rounded-full border border-[var(--color-line-bright)] px-3 py-2 text-xs font-semibold text-[var(--color-accent)] sm:inline-flex" aria-label={t(hero.ctaPrimary)}>CV ↓</a>
+            <div className="hidden items-center gap-3.5 xl:flex">
               {socialLinks.map(({ key, href, Icon, label }) => (
                 <a
                   key={key}
@@ -133,6 +141,7 @@ export default function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? t(ui.close) : t(ui.menu)}
               aria-expanded={open}
+              aria-controls={open ? "mobile-menu" : undefined}
               className="flex h-11 w-11 items-center justify-center rounded-md border border-[var(--color-line-strong)] text-[var(--color-fg)] lg:hidden"
             >
               <span className="relative block h-3 w-4">
@@ -161,7 +170,7 @@ export default function Header() {
             transition={{ duration: 0.25 }}
             className="fixed inset-0 z-[999] bg-black/95 backdrop-blur-xl lg:hidden"
           >
-            <nav className="container-x flex h-full flex-col justify-center gap-1 overflow-y-auto py-24">
+            <nav id="mobile-menu" className="container-x flex h-full flex-col justify-center gap-1 overflow-y-auto py-24">
               {nav.map((item, i) => (
                 <motion.a
                   key={item.id}
@@ -172,14 +181,15 @@ export default function Header() {
                   transition={{ delay: 0.05 + i * 0.045, duration: 0.4 }}
                   className="flex items-baseline gap-4 border-b border-[var(--color-line)] py-4 font-display text-3xl font-medium tracking-tight"
                 >
-                  <span className="font-mono text-xs text-[var(--color-accent-deep)]">
+                  <span aria-hidden="true" className="font-mono text-xs text-[var(--color-accent-deep)]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {t(item.label)}
                 </motion.a>
               ))}
 
-              <div className="mt-8 flex items-center gap-2">
+              <a href={asset(t(profile.cv))} download onClick={() => setOpen(false)} className="mt-7 inline-flex items-center justify-center rounded-full bg-[var(--color-accent)] px-5 py-3 font-semibold text-black">{t(hero.ctaPrimary)} ↓</a>
+              <div className="mt-5 flex items-center gap-2">
                 {socialLinks.map(({ key, href, Icon, label }) => (
                   <a
                     key={key}
