@@ -25,9 +25,12 @@ const jetbrains = JetBrains_Mono({
 
 import { siteUrl } from "@/lib/site";
 
+// GitHub Pages serves the site from /portfolio; only the site at a domain root can be installed.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
-  manifest: "/manifest.json",
-  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png" },
+  manifest: basePath ? undefined : "/manifest.json",
+  icons: { icon: [{ url: `${basePath}/icon.svg`, type: "image/svg+xml" }, { url: `${basePath}/icon-192.png`, sizes: "192x192", type: "image/png" }], apple: `${basePath}/apple-touch-icon.png` },
   appleWebApp: { capable: true, title: "B. Unenbat" },
   metadataBase: new URL(siteUrl),
   title: `${profile.name.en} — ${profile.role.en}`,
@@ -89,7 +92,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
         <LangProvider>{children}</LangProvider>
-        <script src="/pwa.js" defer />
+        {!basePath && <script src="/pwa.js" defer />}
       </body>
     </html>
   );
