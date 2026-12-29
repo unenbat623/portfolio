@@ -9,14 +9,14 @@ npm ci
 npm run dev
 npm run typecheck
 npm run build
-npm start
+python -m http.server 4173 --directory out
 ```
 
-Normal production build serves from `/`. The portfolio does not need a database, account or paid API. If the optional EmailJS variables from `.env.example` are not configured, the contact form prepares an email draft and lets the visitor open their own mail client. It never claims a message was sent in that mode. If the provider fails, the original message is retained and the same draft fallback is offered.
+Normal production build exports static assets into `out/` and serves from `/` (preview at http://localhost:4173/). The primary public host is [Cloudflare Workers](https://unenbat-portfolio.batbaatarunenbat20.workers.dev/), configured by `wrangler.jsonc`. This local preview does not change hosting. The portfolio does not need a database, account or paid API. If the optional EmailJS variables from `.env.example` are not configured, the contact form prepares an email draft and lets the visitor open their own mail client. It never claims a message was sent in that mode. If the provider fails, the original message is retained and the same draft fallback is offered.
 
 ## Free public hosting (optional GitHub Pages)
 
-The public repository can also be hosted as a static Next.js export, independent of the existing Vercel project.
+The public repository can also be hosted as a static Next.js export, independent of the primary Cloudflare Worker. GitHub Pages remains an optional alternative.
 
 ```sh
 npm ci
