@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Gabarito, Inter, JetBrains_Mono } from "next/font/google";
 import { LangProvider } from "@/lib/lang";
 import { profile } from "@/lib/content";
@@ -26,6 +26,9 @@ const jetbrains = JetBrains_Mono({
 const siteUrl = "https://portfolio-pied-six-dry6wymwrj.vercel.app"; // өөрийн домэйн авбал энд солино
 
 export const metadata: Metadata = {
+  manifest: "/manifest.json",
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "B. Unenbat" },
   metadataBase: new URL(siteUrl),
   title: `${profile.name.en} — ${profile.role.en}`,
   description: `${profile.role.en} building web products end to end. ${profile.location.en}.`,
@@ -69,6 +72,8 @@ const personSchema = {
   sameAs: Object.values(profile.socials).filter(Boolean),
 };
 
+export const viewport: Viewport = { themeColor: "#08090b" };
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -82,6 +87,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
         <LangProvider>{children}</LangProvider>
+        <script src="/pwa.js" defer />
       </body>
     </html>
   );
