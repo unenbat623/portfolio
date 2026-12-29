@@ -26,10 +26,10 @@ export default function Home() {
         <Header />
         <main>
           <Hero />
-          <Services />
-          <Numbers />
           <Experience />
           <Work />
+          <Numbers />
+          <Services />
           <Stack />
           <Education />
           <Brief />

@@ -12,7 +12,8 @@ const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "draft";
+const hasProvider = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
 
 /** Builds a mailto: link carrying whatever the visitor already typed. */
 function mailtoFrom(form: HTMLFormElement, to: string) {
@@ -45,9 +46,9 @@ export default function Contact() {
     event.preventDefault();
     if (!formRef.current) return;
 
-    // Without keys the form falls back to opening the visitor's mail client.
     if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-      window.location.href = mailtoFrom(formRef.current, profile.email);
+      setFallbackHref(mailtoFrom(formRef.current, profile.email));
+      setStatus("draft");
       return;
     }
 
@@ -119,10 +120,11 @@ export default function Contact() {
               </div>
             </div>
 
-            <form ref={formRef} onSubmit={send} className="flex flex-col gap-3">
+            <form ref={formRef} onSubmit={send} onChange={() => { if (status === "draft" || status === "error" || status === "sent") setStatus("idle"); }} className="flex flex-col gap-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <input
                   name="from_name"
+                  aria-label={t(contact.form.name)}
                   required
                   autoComplete="name"
                   placeholder={t(contact.form.name)}
@@ -130,6 +132,7 @@ export default function Contact() {
                 />
                 <input
                   name="from_email"
+                  aria-label={t(contact.form.email)}
                   type="email"
                   required
                   autoComplete="email"
@@ -139,18 +142,21 @@ export default function Contact() {
               </div>
               <input
                 name="subject"
+                  aria-label={t(contact.form.subject)}
                 required
                 placeholder={t(contact.form.subject)}
                 className={field}
               />
               <textarea
                 name="message"
+                  aria-label={t(contact.form.message)}
                 required
                 rows={6}
                 placeholder={t(contact.form.message)}
                 className={`${field} resize-y`}
               />
 
+              {!hasProvider && <p className="text-xs text-[var(--color-fg-muted)]">{t(contact.form.direct)}</p>}
               <div className="mt-2 flex flex-wrap items-center gap-4">
                 <button
                   type="submit"
@@ -159,17 +165,17 @@ export default function Contact() {
                 >
                   {status === "sending"
                     ? t(contact.form.sending)
-                    : t(contact.form.send)}
+                    : t(hasProvider ? contact.form.send : contact.form.compose)}
                 </button>
 
                 {status === "sent" && (
-                  <span className="font-mono text-[12px] text-[var(--color-accent)]">
+                  <span role="status" className="font-mono text-[12px] text-[var(--color-accent)]">
                     {t(contact.form.sent)}
                   </span>
                 )}
-                {status === "error" && (
-                  <span className="font-mono text-[12px] text-[#ff6b6b]">
-                    {t(contact.form.error)}{" "}
+                {(status === "error" || status === "draft") && (
+                  <span role="status" className={`text-[13px] leading-relaxed ${status === "error" ? "text-[#ff9a9a]" : "text-[var(--color-fg-muted)]"}`}>
+                    {t(status === "error" ? contact.form.error : contact.form.ready)}{" "}
                     <a
                       href={fallbackHref}
                       className="underline underline-offset-2 hover:text-[var(--color-accent)]"

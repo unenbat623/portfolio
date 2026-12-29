@@ -49,7 +49,7 @@ export default function Numbers() {
 
   return (
     <section id="numbers" className="section-y container-x scroll-mt-28">
-      <Eyebrow index="02" label={t(numbers.eyebrow)} />
+      <Eyebrow index="03" label={t(numbers.eyebrow)} />
       <div className="mt-6">
         <SectionTitle>{t(numbers.title)}</SectionTitle>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { hero, services } from "@/lib/content";
+import { services } from "@/lib/content";
 import { useLang } from "@/lib/lang";
 import Reveal from "./ui/Reveal";
 import { Eyebrow, SectionTitle } from "./ui/SectionHeading";
@@ -11,7 +11,7 @@ export default function Services() {
 
   return (
     <section id="services" className="section-y container-x scroll-mt-28">
-      <Eyebrow index="01" label={t(services.eyebrow)} />
+      <Eyebrow index="04" label={t(services.eyebrow)} />
 
       {/* Title left, pitch + chips + CTA right */}
       <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-16">
@@ -42,7 +42,7 @@ export default function Services() {
               href="#contact"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--color-fg)] px-6 py-3 text-[15px] font-medium text-black transition-opacity hover:opacity-85"
             >
-              {t(hero.ctaPrimary)}
+              {t(services.cta)}
               <ArrowRight className="h-4 w-4" />
             </a>
           </Reveal>
